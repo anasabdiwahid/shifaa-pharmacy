@@ -1,8 +1,6 @@
--- Shifaa Pharmacy: tables, medicines, stock, categories, roles and settings.
--- Patients, laboratory tests, sales, staff accounts and activity are left out on purpose.
--- Import into an empty database named shifaa_pharmacy, then open the site to create the administrator.
+-- Shifaa Pharmacy: the complete database with all its data.
+-- Import it in phpMyAdmin; it creates the shifaa_pharmacy database and replaces its tables.
 
-/*M!999999\- enable the sandbox mode */ 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,6 +12,10 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `shifaa_pharmacy` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
+
+USE `shifaa_pharmacy`;
 DROP TABLE IF EXISTS `activity_logs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -29,11 +31,37 @@ CREATE TABLE `activity_logs` (
   KEY `idx_user_date` (`user_id`,`created_at`),
   KEY `idx_date` (`created_at`),
   CONSTRAINT `activity_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `activity_logs` WRITE;
 /*!40000 ALTER TABLE `activity_logs` DISABLE KEYS */;
+INSERT INTO `activity_logs` VALUES
+(1,1,'Account','Signed in','','::1','2026-12-27 16:11:06'),
+(2,1,'Account','Signed in','','::1','2026-12-27 16:16:42'),
+(3,1,'Account','Signed out','','::1','2026-12-27 16:45:44'),
+(4,1,'Account','Signed in','','::1','2026-12-28 05:41:42'),
+(5,1,'Medicines','Added medicine','Vetimine B12 (MED-00001)','::1','2026-12-28 06:05:42'),
+(6,1,'Medicines','Edited medicine','Vetimine B12 (MED-00001)','::1','2026-12-28 06:06:14'),
+(7,1,'Medicines','Edited medicine','Vetimine B12 (MED-00001)','::1','2026-12-28 06:09:03'),
+(8,1,'Stock','Changed stock quantity','Vetimine B12: 0 to 10','::1','2026-12-28 06:11:30'),
+(9,1,'Medicines','Edited medicine','Vetimine B12 (MED-00001)','::1','2026-12-28 06:11:30'),
+(10,1,'Sales','Completed sale','INV-20261228-00001','::1','2026-12-28 06:13:18'),
+(11,1,'Stock','Changed stock quantity','Vetimine C: 0 to 25','::1','2026-12-28 06:16:38'),
+(12,1,'Medicines','Added medicine','Vetimine C (MED-00002)','::1','2026-12-28 06:16:38'),
+(13,1,'Medicines','Edited medicine','Vetimine B12 (MED-00001)','::1','2026-12-28 06:16:49'),
+(14,1,'Sales','Completed sale','INV-20261228-00002','::1','2026-12-28 06:19:00'),
+(15,1,'Staff','Added staff','Anas Abdiwahid Hussein','::1','2026-12-28 06:22:14'),
+(16,1,'Staff','Changed permissions','Anas Abdiwahid Hussein. Added: Access POS, Create Sales, Print Receipts','::1','2026-12-28 06:22:14'),
+(17,2,'Account','Signed in','','::1','2026-12-28 06:22:45'),
+(18,2,'Sales','Completed sale','INV-20261228-00003','::1','2026-12-28 06:23:22'),
+(19,1,'Laboratory','Registered patient','PT-000001','::1','2026-12-28 06:25:06'),
+(20,1,'Laboratory','Added laboratory test','LT-000001: Malaria (Blood smear)','::1','2026-12-28 06:25:54'),
+(21,1,'Laboratory','Entered laboratory result','LT-000001','::1','2026-12-28 06:27:50'),
+(22,1,'Staff','Edited staff','Anas Abdiwahid Hussein','::1','2026-12-28 06:28:43'),
+(23,1,'Staff','Changed permissions','Anas Abdiwahid Hussein. Added: Enter Laboratory Results','::1','2026-12-28 06:28:43'),
+(24,1,'Laboratory','Verified laboratory result','LT-000001','::1','2026-12-28 06:35:38'),
+(25,1,'Account','Signed out','','::1','2026-12-28 06:44:57');
 /*!40000 ALTER TABLE `activity_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `categories`;
@@ -79,11 +107,13 @@ CREATE TABLE `lab_result_history` (
   KEY `user_id` (`user_id`),
   CONSTRAINT `lab_result_history_ibfk_1` FOREIGN KEY (`lab_test_id`) REFERENCES `lab_tests` (`id`),
   CONSTRAINT `lab_result_history_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `lab_result_history` WRITE;
 /*!40000 ALTER TABLE `lab_result_history` DISABLE KEYS */;
+INSERT INTO `lab_result_history` VALUES
+(1,1,'Negative','','','',1,'2026-12-28 06:27:50');
 /*!40000 ALTER TABLE `lab_result_history` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `lab_tests`;
@@ -123,11 +153,13 @@ CREATE TABLE `lab_tests` (
   CONSTRAINT `lab_tests_ibfk_3` FOREIGN KEY (`resulted_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `lab_tests_ibfk_4` FOREIGN KEY (`verified_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `lab_tests_ibfk_5` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `lab_tests` WRITE;
 /*!40000 ALTER TABLE `lab_tests` DISABLE KEYS */;
+INSERT INTO `lab_tests` VALUES
+(1,'LT-000001',1,'Malaria (Blood smear)','Parasitology','Blood','2026-12-28',1,'Negative','','','','',1,'2026-12-28 06:27:50',1,'2026-12-28 06:35:38',1,'2026-12-28 06:25:54');
 /*!40000 ALTER TABLE `lab_tests` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `login_attempts`;
@@ -140,7 +172,7 @@ CREATE TABLE `login_attempts` (
   `attempted_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_attempt` (`identifier`,`ip`,`attempted_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `login_attempts` WRITE;
@@ -209,8 +241,8 @@ CREATE TABLE `medicines` (
 LOCK TABLES `medicines` WRITE;
 /*!40000 ALTER TABLE `medicines` DISABLE KEYS */;
 INSERT INTO `medicines` VALUES
-(1,'Vetimine B12','','MED-00001',NULL,6,'',NULL,9.00,10.50,12,'Waxa uu  u  fican yahy','8d91877893e1fb7d7ed5a83d6cbe505b.jpg',NULL,'2026-12-28 06:05:42',NULL),
-(2,'Vetimine C','','MED-00002',NULL,6,'',NULL,12.00,14.00,10,'Waxa mid fican','7383286fe64eb08bcb991a54609e77b1.jpg',NULL,'2026-12-28 06:16:38',NULL);
+(1,'Vetimine B12','','MED-00001',NULL,6,'',NULL,9.00,10.50,12,'Waxa uu  u  fican yahy','8d91877893e1fb7d7ed5a83d6cbe505b.jpg',1,'2026-12-28 06:05:42',NULL),
+(2,'Vetimine C','','MED-00002',NULL,6,'',NULL,12.00,14.00,10,'Waxa mid fican','7383286fe64eb08bcb991a54609e77b1.jpg',1,'2026-12-28 06:16:38',NULL);
 /*!40000 ALTER TABLE `medicines` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `notification_reads`;
@@ -228,6 +260,11 @@ CREATE TABLE `notification_reads` (
 
 LOCK TABLES `notification_reads` WRITE;
 /*!40000 ALTER TABLE `notification_reads` DISABLE KEYS */;
+INSERT INTO `notification_reads` VALUES
+(1,1),
+(2,1),
+(3,1),
+(4,1);
 /*!40000 ALTER TABLE `notification_reads` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `notifications`;
@@ -244,11 +281,16 @@ CREATE TABLE `notifications` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `dedupe_key` (`dedupe_key`),
   KEY `idx_type_date` (`type`,`created_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `notifications` WRITE;
 /*!40000 ALTER TABLE `notifications` DISABLE KEYS */;
+INSERT INTO `notifications` VALUES
+(1,'low:1','low_stock','Low stock','Vetimine B12: 8 left (minimum 12)','stock.php?q=Vetimine+B12','2026-12-28 06:05:42'),
+(2,'sale:1','sale','New sale','INV-20261228-00001 for $10.00','receipt.php?id=1','2026-12-28 06:13:18'),
+(3,'sale:2','sale','New sale','INV-20261228-00002 for $38.50','receipt.php?id=2','2026-12-28 06:19:00'),
+(4,'sale:3','sale','New sale','INV-20261228-00003 for $14.00','receipt.php?id=3','2026-12-28 06:23:22');
 /*!40000 ALTER TABLE `notifications` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `patients`;
@@ -273,11 +315,13 @@ CREATE TABLE `patients` (
   KEY `idx_reg` (`registration_date`),
   KEY `created_by` (`created_by`),
   CONSTRAINT `patients_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `patients` WRITE;
 /*!40000 ALTER TABLE `patients` DISABLE KEYS */;
+INSERT INTO `patients` VALUES
+(1,'PT-000001','Anas Abdiwahid Hussein','Male',22,'0616256534','Hodan / Abdikhasim','2026-12-28','Zaki','',1,'2026-12-28 06:25:06');
 /*!40000 ALTER TABLE `patients` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `remember_tokens`;
@@ -384,11 +428,16 @@ CREATE TABLE `sale_items` (
   CONSTRAINT `sale_items_ibfk_1` FOREIGN KEY (`sale_id`) REFERENCES `sales` (`id`),
   CONSTRAINT `sale_items_ibfk_2` FOREIGN KEY (`medicine_id`) REFERENCES `medicines` (`id`),
   CONSTRAINT `sale_items_ibfk_3` FOREIGN KEY (`batch_id`) REFERENCES `medicine_batches` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `sale_items` WRITE;
 /*!40000 ALTER TABLE `sale_items` DISABLE KEYS */;
+INSERT INTO `sale_items` VALUES
+(1,1,1,1,'Vetimine B12',1,10.50,9.00,10.50),
+(2,2,1,1,'Vetimine B12',1,10.50,9.00,10.50),
+(3,2,2,2,'Vetimine C',2,14.00,12.00,28.00),
+(4,3,2,2,'Vetimine C',1,14.00,12.00,14.00);
 /*!40000 ALTER TABLE `sale_items` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `sales`;
@@ -415,11 +464,15 @@ CREATE TABLE `sales` (
   KEY `idx_date` (`created_at`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `sales` WRITE;
 /*!40000 ALTER TABLE `sales` DISABLE KEYS */;
+INSERT INTO `sales` VALUES
+(1,'INV-20261228-00001','4a45369a4e545da910035e02d5293f14','','',10.50,0.50,10.00,10.00,0.00,'Mobile Money','',1,'2026-12-28 06:13:18'),
+(2,'INV-20261228-00002','47cefc130077b2fcd03531f15db68ab8','','',38.50,0.00,38.50,38.50,0.00,'Mobile Money','',1,'2026-12-28 06:19:00'),
+(3,'INV-20261228-00003','625c0811f9b2aa02bffa76eede133ee5','','',14.00,0.00,14.00,14.00,0.00,'Mobile Money','',2,'2026-12-28 06:23:22');
 /*!40000 ALTER TABLE `sales` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `settings`;
@@ -438,6 +491,7 @@ INSERT INTO `settings` VALUES
 ('address',''),
 ('currency','$'),
 ('email',''),
+('installed_at','2026-12-27 16:10:45'),
 ('near_expiry_days','90'),
 ('pharmacy_name','Shifaa Pharmacy'),
 ('phone',''),
@@ -479,12 +533,12 @@ CREATE TABLE `stock_movements` (
 LOCK TABLES `stock_movements` WRITE;
 /*!40000 ALTER TABLE `stock_movements` DISABLE KEYS */;
 INSERT INTO `stock_movements` VALUES
-(1,1,1,'in',10,10,9.00,NULL,'Entered on the medicine form','',NULL,'2026-12-28 06:11:30'),
-(2,1,1,'sale',-1,9,NULL,NULL,'Sold','INV-20261228-00001',NULL,'2026-12-28 06:13:18'),
-(3,2,2,'in',25,25,12.00,NULL,'Entered on the medicine form','',NULL,'2026-12-28 06:16:38'),
-(4,1,1,'sale',-1,8,NULL,NULL,'Sold','INV-20261228-00002',NULL,'2026-12-28 06:19:00'),
-(5,2,2,'sale',-2,23,NULL,NULL,'Sold','INV-20261228-00002',NULL,'2026-12-28 06:19:00'),
-(6,2,2,'sale',-1,22,NULL,NULL,'Sold','INV-20261228-00003',NULL,'2026-12-28 06:23:22');
+(1,1,1,'in',10,10,9.00,NULL,'Entered on the medicine form','',1,'2026-12-28 06:11:30'),
+(2,1,1,'sale',-1,9,NULL,NULL,'Sold','INV-20261228-00001',1,'2026-12-28 06:13:18'),
+(3,2,2,'in',25,25,12.00,NULL,'Entered on the medicine form','',1,'2026-12-28 06:16:38'),
+(4,1,1,'sale',-1,8,NULL,NULL,'Sold','INV-20261228-00002',1,'2026-12-28 06:19:00'),
+(5,2,2,'sale',-2,23,NULL,NULL,'Sold','INV-20261228-00002',1,'2026-12-28 06:19:00'),
+(6,2,2,'sale',-1,22,NULL,NULL,'Sold','INV-20261228-00003',2,'2026-12-28 06:23:22');
 /*!40000 ALTER TABLE `stock_movements` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `suppliers`;
@@ -520,6 +574,11 @@ CREATE TABLE `user_permissions` (
 
 LOCK TABLES `user_permissions` WRITE;
 /*!40000 ALTER TABLE `user_permissions` DISABLE KEYS */;
+INSERT INTO `user_permissions` VALUES
+(2,'access_pos'),
+(2,'create_sales'),
+(2,'enter_lab_results'),
+(2,'print_receipts');
 /*!40000 ALTER TABLE `user_permissions` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `users`;
@@ -541,11 +600,14 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES
+(1,'Zaki','zaki@gmail.com','zaki','','$2y$10$h5WEzvHaa6QH6cmFVEFqH.U5MaI.UATs9bZw7nV7Ni7FU07jZbtpm','Administrator',1,'active','2026-12-28 05:41:42','2026-12-27 16:10:45',NULL),
+(2,'Anas Abdiwahid Hussein','anasrk85@gmail.com','anas','613496943','$2y$10$dJQyXkDUOKFwQKVmp92zPOiypW/OsTTWajJAr2Z0AA5bNLYjxcMBa','Cashier',0,'active','2026-12-28 06:22:45','2026-12-28 06:22:14',NULL);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

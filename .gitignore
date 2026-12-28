@@ -1,5 +1,4 @@
-# Database exports hold patient records and password hashes: never publish them.
-# The exceptions hold no patients, sales or staff accounts.
+# Loose database exports. The shared copy is database/shifaa_pharmacy.sql.
 *.sql
 *.sql.gz
 *.sql.zip
