@@ -1,0 +1,13 @@
+# Database exports hold patient records and password hashes: never publish them.
+# The exceptions hold no patients, sales or staff accounts.
+*.sql
+*.sql.gz
+*.sql.zip
+!database/schema.sql
+!database/shifaa_pharmacy.sql
+
+*.log
+*.bak
+.env*
+.vscode/
+.claude/
